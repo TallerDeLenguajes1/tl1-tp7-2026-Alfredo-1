@@ -1,23 +1,26 @@
-﻿using System.Collections.Concurrent;
-using espacioEmpleado;
-using Microsoft.VisualBasic;
+﻿using espacioEmpleado;
+
 Empleado[] empleados = new Empleado[3];
 
 
 for (int i = 0; i < empleados.Length; i++)
 {
     empleados[i] = new Empleado();
-    Console.WriteLine($"-----Datos del Empleado [{i+1}]------");
+    Console.WriteLine($"\n\n-----Datos del Empleado [{i+1}]------\n");
     Console.WriteLine("Nombre:");
     empleados[i].Nombre = controlTxt();
     Console.WriteLine("\nApellido:");
     empleados[i].Apellido = controlTxt();
-    Console.WriteLine("ingrese fecha de nacimiento (DD/MM/AAA):");
+    Console.WriteLine("\ningrese fecha de nacimiento (DD/MM/AAA):");
     empleados[i].FechaNac = controlFechaMayorDeEdad();
-    Console.WriteLine("Ingrese una opcion\n 'C'.casado\n'S'.soltero");
+    Console.WriteLine("\nIngrese una opcion\n 'C'.casado\n'S'.soltero");
     empleados[i].EstadoCivil = controlChar();
-    Console.WriteLine("ingrese fecha de ingreso a la empresa (DD/MM/AAA):");
+    Console.WriteLine("\ningrese fecha de ingreso a la empresa (DD/MM/AAA):");
     empleados[i].FechaIngresoEmpresa = controlFecha();
+    Console.WriteLine("\ningrese sueldo basico:");
+    empleados[i].SueldoBasico = controlSueldo();
+    Console.WriteLine("\nSeleccione Cargo");
+    empleados[i].Cargo = ingresarCargo();
 }
 
 
@@ -131,7 +134,21 @@ double controlSueldo()
             Console.WriteLine("\nIngrese el sueldo nuevamente:");
         }else 
             condicion = 1;
-            
+
     }while(condicion == 0);
     return sueldo;
+}
+
+Cargos ingresarCargo()
+{
+    int opcion;
+    Console.WriteLine("0.Auxiliar\n1.Administrativo\n2.Ingeniero\n3.Especialista\n4.Investigador\n\nIngrese una opcion: ");
+    while (!int.TryParse(Console.ReadLine(), out opcion) || opcion < 0 || opcion > 4)
+    {
+        Console.ForegroundColor = ConsoleColor.DarkRed;//cambia el color de fuente
+        Console.WriteLine("\nError!!!");
+        Console.ResetColor();//vuelve al color original
+        Console.WriteLine("\nIngrese una opcion valida:");
+    }
+    return (Cargos)opcion;
 }

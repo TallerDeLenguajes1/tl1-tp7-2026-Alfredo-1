@@ -1,5 +1,13 @@
 namespace espacioEmpleado;
 
+public enum Cargos
+{
+    Auxiliar,
+    Administrativo,
+    Ingeniero,
+    Especialista,
+    Investigador
+}
 public class Empleado()
 {
     private string? nombre;
@@ -17,7 +25,7 @@ public class Empleado()
     public char EstadoCivil { get => estadoCivil; set => estadoCivil = value; }
     public double SueldoBasico { get => sueldoBasico; set => sueldoBasico = value; }
     public DateTime FechaIngresoEmpresa { get => fechaIngresoEmpresa; set => fechaIngresoEmpresa = value; }
-    private Cargos Cargo { get => cargo; set => cargo = value; }
+    public Cargos Cargo { get => cargo; set => cargo = value; }
 
     //metodos
     public int antiguedad()
@@ -46,12 +54,12 @@ public class Empleado()
 
         //si la antiguedad es menor a 20 años el adicional es el 1% x año de antiguedad
         if(antig <= 20)//i
-            add = sueldoBasico + antig * 0.01;
+            add = sueldoBasico * (antig * 0.01);
         else//si la antiguedad supera los 20 años entonces el adicional es el 25% de su sueldo
-            add = sueldoBasico + 0.25;
+            add = sueldoBasico * 0.25;
 
         //si ademas tiene un cargo al adicional le agregamos el 50% del adicional
-        if(cargo == Cargos.Ingeniero || cargo == Cargos.Especialista)//ii
+        if(Cargo == Cargos.Ingeniero || Cargo == Cargos.Especialista)//ii
             add = add * 1.5;
 
         //y si esta casado le agrega 150k
@@ -60,13 +68,5 @@ public class Empleado()
 
 
         return sueldoBasico + add;
-    }
-    enum Cargos
-    {
-        Auxiliar,
-        Administrativo,
-        Ingeniero,
-        Especialista,
-        Investigador
     }
 }
