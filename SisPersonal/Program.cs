@@ -1,4 +1,6 @@
-﻿using espacioEmpleado;
+﻿using System.Collections.Concurrent;
+using espacioEmpleado;
+using Microsoft.VisualBasic;
 Empleado[] empleados = new Empleado[3];
 
 
@@ -11,8 +13,11 @@ for (int i = 0; i < empleados.Length; i++)
     Console.WriteLine("\nApellido:");
     empleados[i].Apellido = controlTxt();
     Console.WriteLine("ingrese fecha de nacimiento (DD/MM/AAA):");
-    empleados[i].FechaNac = controlFecha();
-    
+    empleados[i].FechaNac = controlFechaMayorDeEdad();
+    Console.WriteLine("Ingrese una opcion\n 'C'.casado\n'S'.soltero");
+    empleados[i].EstadoCivil = controlChar();
+    Console.WriteLine("ingrese fecha de ingreso a la empresa (DD/MM/AAA):");
+    empleados[i].FechaIngresoEmpresa = controlFecha();
 }
 
 
@@ -35,7 +40,7 @@ string controlTxt()
     return txt;
 }
 
-DateTime controlFecha()
+DateTime controlFechaMayorDeEdad()
 {
     DateTime fecha;
     DateTime fechaLimite = DateTime.Today.AddYears(-18);
@@ -63,4 +68,70 @@ DateTime controlFecha()
     } while (condicion == 0);
 
     return fecha;
+}
+
+char controlChar()
+{
+    char letra;
+    do
+    {
+        letra = Console.ReadKey().KeyChar;//guarda el caracter presionado por el usuario
+        Console.WriteLine();//salto de linea para limpiar la consola
+        letra = char.ToUpper(letra);
+        if(letra != 'C' && letra != 'S')
+        {
+            Console.ForegroundColor = ConsoleColor.DarkRed;//cambia el color de fuente
+            Console.WriteLine("\nError!!!");
+            Console.ResetColor();//vuelve al color original
+            Console.WriteLine("Ingrese una opcion correcta:");
+        }
+    } while (letra !='C' && letra !='S');//repite mientras la letra ingresada no sea C ni S
+    return letra;
+}
+
+DateTime controlFecha()//controla que la fecha sea correcta
+{
+   DateTime fecha;
+    int condicion = 0;
+    do
+    {
+        if(DateTime.TryParse(Console.ReadLine(), out fecha))
+        {
+            if(fecha.Date > DateTime.Today)//controla que la fecha a ingresas sea de hoy o mas antigua
+            {
+                Console.ForegroundColor = ConsoleColor.DarkRed;//cambia el color de fuente
+                Console.WriteLine("Error!!!");
+                Console.ResetColor();//vuelve al color original
+                Console.WriteLine("Ingrese la Fecha en formato DD/MM/AAAA:");
+            }else
+                condicion = 1;
+        }
+        else
+        {
+            Console.ForegroundColor = ConsoleColor.DarkRed;//cambia el color de fuente
+            Console.WriteLine("Error!!! debe ingresar una fecha.");
+            Console.ResetColor();//vuelve al color original
+            Console.WriteLine("Ingrese nuevamente la Fecha en format DD/MM/AAAA:");
+        }
+    } while (condicion == 0);
+    return fecha;
+}
+
+double controlSueldo()
+{
+    double sueldo;
+    int condicion = 0;
+    do
+    {
+       if(!double.TryParse(Console.ReadLine(), out sueldo) || sueldo < 0)
+        {
+            Console.ForegroundColor = ConsoleColor.DarkRed;//cambia el color de fuente
+            Console.WriteLine("\nError!!!");
+            Console.ResetColor();//vuelve al color original
+            Console.WriteLine("\nIngrese el sueldo nuevamente:");
+        }else 
+            condicion = 1;
+            
+    }while(condicion == 0);
+    return sueldo;
 }
